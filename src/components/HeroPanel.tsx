@@ -95,7 +95,7 @@ export function HeroPanel() {
 
         {/* compact terminal + mini cards */}
         <div className="reveal flex flex-col gap-4" data-delay="1">
-          <Panel className="overflow-hidden">
+          <Panel className="flex flex-1 flex-col overflow-hidden">
             <CardChrome
               label="profile — status"
               right={
@@ -105,7 +105,7 @@ export function HeroPanel() {
                 </span>
               }
             />
-            <pre className="overflow-x-auto px-5 py-3.5 font-mono text-[12px] leading-relaxed text-[#1f2024]">
+            <pre className="flex-1 overflow-x-auto px-5 py-4 font-mono text-[12px] leading-relaxed text-[#1f2024]">
               <span className="text-muted">$</span> <span className="font-semibold text-azure-deep">role</span>
               {"\n"}
               Applied AI Engineer · Cloud Backend

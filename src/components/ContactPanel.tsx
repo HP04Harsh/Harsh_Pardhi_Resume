@@ -65,7 +65,7 @@ export function ContactPanel() {
         description="Reach out regarding Applied AI Engineer roles."
       />
 
-      <div className="grid gap-5 lg:grid-cols-[0.85fr_1.15fr]">
+      <div className="grid gap-5 lg:grid-cols-[1fr_1.05fr]">
         <Panel className="section-glow reveal relative overflow-hidden p-5 sm:p-7">
           <div className="relative mb-5 flex items-start justify-between gap-4">
             <div>
@@ -95,7 +95,7 @@ export function ContactPanel() {
                   </span>
                   <span className="min-w-0">
                     <span className="block font-mono text-[9px] uppercase tracking-[0.17em] text-muted">{tile.label}</span>
-                    <span className="block truncate text-sm font-semibold text-ink">{tile.value}</span>
+                    <span className="block truncate text-[13px] font-semibold text-ink">{tile.value}</span>
                   </span>
                 </a>
                 <div className="flex shrink-0 items-center gap-1">
