@@ -6,7 +6,7 @@ import { ToolIcon } from "./ToolIcon";
 
 type Category = "All" | ProjectItem["category"];
 
-const categories: Category[] = ["All", "AI & RAG", "Guardrails & FinOps", "Cloud & Infra"];
+const categories: Category[] = ["All", "Guardrails", "Agents", "AI & RAG"];
 
 function ProjectDetails({ points }: { points: string[] }) {
   const [open, setOpen] = useState(false);
@@ -67,7 +67,7 @@ export function ProjectsPanel({
             <span className="font-serif-i font-normal text-azure-deep"> builds.</span>
           </>
         }
-        description="Four verified, shipped open-source repositories on GitHub — zero filler."
+        description="1 shipped open-source system + 3 flagship architectures currently in progress (aligned with my resume)."
       />
 
       <div className="mb-4 flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter featured projects">
@@ -119,13 +119,24 @@ export function ProjectsPanel({
               data-delay={String((i % 2) + 1) as "1" | "2"}
               className="reveal lift group flex flex-col overflow-hidden"
             >
-              {/* compact header strip instead of oversized banner */}
+              {/* compact header strip with honest Shipped / In Progress badge */}
               <div className="flex items-center justify-between border-b border-line bg-paper-2/55 px-4 py-2.5">
                 <div className="flex items-center gap-2.5">
                   <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-azure-soft text-azure-deep">
                     <Icon name={p.icon} className="h-4 w-4" />
                   </span>
-                  <span className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#2c2d33]">
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] ${
+                      p.state === "shipped"
+                        ? "bg-mint-soft text-mint"
+                        : "border border-amber/30 bg-amber-soft text-amber"
+                    }`}
+                  >
+                    <span
+                      className={`h-1.5 w-1.5 rounded-full ${
+                        p.state === "shipped" ? "bg-mint" : "bg-amber"
+                      }`}
+                    />
                     {p.status}
                   </span>
                 </div>
@@ -172,7 +183,7 @@ export function ProjectsPanel({
                     className="group/link inline-flex h-8 items-center gap-1.5 rounded-lg border border-line-strong bg-white px-3 font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:border-azure hover:text-azure-deep"
                   >
                     <Icon name="github" className="h-3.5 w-3.5" />
-                    GitHub
+                    {p.repoLabel}
                     <Icon name="arrowUpRight" className="h-3 w-3 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
                   </a>
                 </div>

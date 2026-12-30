@@ -177,13 +177,15 @@ export interface ProjectItem {
   id: string;
   name: string;
   status: string;
+  state: "shipped" | "in-progress";
   icon: "shield" | "stack" | "spark" | "cloud";
-  category: "AI & RAG" | "Guardrails & FinOps" | "Cloud & Infra";
+  category: "AI & RAG" | "Agents" | "Guardrails";
   stack: string[];
   proof: string;
   summary: string;
   points: string[];
   repoHref: string;
+  repoLabel: string;
   demoHref?: string;
 }
 
@@ -191,9 +193,10 @@ export const projects: ProjectItem[] = [
   {
     id: "01",
     name: "GuardWrap (@shield)",
-    status: "Flagship · Guardrails",
+    status: "Shipped · Open-Source",
+    state: "shipped",
     icon: "shield",
-    category: "Guardrails & FinOps",
+    category: "Guardrails",
     stack: ["Python", "Redis", "Qdrant", "Docker"],
     proof: "MIT · Zero core deps · Pre-LLM redaction + budget kill switch",
     summary:
@@ -204,58 +207,64 @@ export const projects: ProjectItem[] = [
       "MIT-licensed, zero core dependencies, built-in OpenAI/Groq/Anthropic/Gemini pricing & audit-log UI.",
     ],
     repoHref: "https://github.com/HP04Harsh/guardwrap-shield",
+    repoLabel: "GitHub Repo",
   },
   {
     id: "02",
-    name: "Async Document RAG API",
-    status: "Open-Source · RAG",
-    icon: "stack",
-    category: "AI & RAG",
-    stack: ["Python", "FastAPI", "Qdrant", "Redis", "Groq", "LangChain", "Docker"],
-    proof: "FastAPI /chat + /job-status · RQ workers · all-MiniLM-L6-v2",
+    name: "Autonomous Cloud Migration & Cutover Agent",
+    status: "In Progress · Flagship",
+    state: "in-progress",
+    icon: "cloud",
+    category: "Agents",
+    stack: ["Python", "FastAPI", "LangGraph", "MCP", "MongoDB", "Docker"],
+    proof: "Active build · LangGraph checkpointing + HITL approval gates",
     summary:
-      "Non-blocking PDF question-answering API and CLI powered by FastAPI, Redis Queue (RQ) background workers, Qdrant vector storage, and Groq LLMs.",
+      "Stateful multi-agent migration engine designed to scan file shares, detect broken ACLs and duplicates, and generate idempotent batch cutover manifests with strict safety gates.",
     points: [
-      "Splits PDFs into 1,000-char overlapping chunks (500 overlap) with all-MiniLM-L6-v2 embeddings in Qdrant.",
-      "Decouples inference via /chat and /job-status endpoints backed by Redis Queue workers.",
-      "Docker Compose setup for Qdrant plus an interactive CLI loop for local grounded QA.",
+      "Uses LangGraph with persistent MongoDB checkpointing to resume long-running discovery and batch jobs safely.",
+      "Integrates Model Context Protocol (MCP) tool servers with Microsoft Graph API for scoped read/plan actions.",
+      "Enforces Human-in-the-Loop approval gates and LlamaFirewall guardrails before any production cutover step.",
     ],
-    repoHref: "https://github.com/HP04Harsh/qdrant-groq-rag-api",
+    repoHref: "https://github.com/HP04Harsh",
+    repoLabel: "Publishing on GitHub",
   },
   {
     id: "03",
-    name: "Smart Search & Multimodal Analyzer",
-    status: "Live Demo · Vision",
-    icon: "spark",
+    name: "Enterprise AI Knowledge & Hybrid RAG Platform",
+    status: "In Progress · Flagship",
+    state: "in-progress",
+    icon: "stack",
     category: "AI & RAG",
-    stack: ["Python", "JavaScript", "Vite", "Groq"],
-    proof: "Live on Vercel · PDF/DOCX/webcam · Client-side BYOK",
+    stack: ["Python", "FastAPI", "PostgreSQL (pgvector)", "Qdrant", "Hybrid Search", "Reranking", "RAGAS", "DeepEval", "Docker"],
+    proof: "Active build · RBAC retrieval + page citations + eval CI gates",
     summary:
-      "Private Groq multimodal workspace for PDF/DOCX analysis, image understanding, and live webcam capture with zero-trust client-side BYOK key handling.",
+      "RBAC-enforced document intelligence API combining hybrid dense + keyword retrieval, cross-encoder reranking, strict page-level citations, and automated eval quality gates.",
     points: [
-      "Browser-side PDF/DOCX extraction, client image resizing, and live webcam capture for multimodal QA.",
-      "Bring-your-own-key (BYOK) validation with no shared API key stored server-side on Vercel.",
-      "Local browser session persistence with formatted Markdown and code-block rendering.",
+      "Supports PDF/DOCX ingestion with semantic chunking and hybrid search across PostgreSQL (pgvector) and Qdrant.",
+      "Applies cross-encoder reranking with strict page-level source citations and prompt-injection defenses.",
+      "Wires RAGAS and DeepEval checks into CI to track faithfulness and context recall on every release.",
     ],
-    repoHref: "https://github.com/HP04Harsh/Smart-Search-Analyzer",
-    demoHref: "https://smart-search-analyzer.vercel.app",
+    repoHref: "https://github.com/HP04Harsh",
+    repoLabel: "Publishing on GitHub",
   },
   {
     id: "04",
-    name: "AKS Security & Observability Platform",
-    status: "Azure · IaC & OTel",
-    icon: "cloud",
-    category: "Cloud & Infra",
-    stack: ["Microsoft Azure", "Terraform", "Kubernetes (AKS)", "OpenTelemetry", "Grafana"],
-    proof: "Terraform + Kyverno + Istio + OTel/Jaeger/Grafana",
+    name: "AI-Powered Incident Response & SRE Assistant",
+    status: "In Progress · Flagship",
+    state: "in-progress",
+    icon: "spark",
+    category: "Agents",
+    stack: ["Python", "FastAPI", "LangGraph", "OpenTelemetry", "Docker"],
+    proof: "Active build · Automated RCA + human-approved remediation",
     summary:
-      "Automated Azure Kubernetes Service (AKS) infrastructure via Terraform, policy-guarded with Kyverno, and wired into an Istio + OpenTelemetry observability stack.",
+      "Automated Root Cause Analysis (RCA) agent correlating Prometheus metrics, logs, and OpenTelemetry traces against historical runbooks to propose severity-ranked remediation plans.",
     points: [
-      "Declarative Terraform provisioning for Azure VNet, subnet, public IP, and AKS resources.",
-      "Kyverno policies (disallow-root-user audit, mutate, generate manifests) enforcing cluster hygiene.",
-      "Istio telemetry piped to OpenTelemetry Collector, Jaeger traces, Prometheus, and Grafana.",
+      "Correlates Prometheus metrics, structured logs, and OpenTelemetry traces against approved operational runbooks.",
+      "Uses LangGraph orchestration to triage alerts and draft severity-ranked remediation steps and postmortems.",
+      "Requires explicit human approval before triggering any remediation action.",
     ],
-    repoHref: "https://github.com/HP04Harsh/k8s-sec-observability",
+    repoHref: "https://github.com/HP04Harsh",
+    repoLabel: "Publishing on GitHub",
   },
 ];
 

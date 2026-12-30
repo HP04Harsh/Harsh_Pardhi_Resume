@@ -43,11 +43,11 @@ export function SkillsMatrix({
       <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10.5px] text-[#45464d]">
         <span className="inline-flex items-center gap-1.5">
           <span className="h-1.5 w-1.5 rounded-full bg-mint" />
-          Verified in shipped GitHub repos (click to filter)
+          Used in featured builds above (click to filter)
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="h-1.5 w-1.5 rounded-full bg-line-strong" />
-          Resume stack / ongoing practice
+          Additional resume stack
         </span>
       </div>
 
