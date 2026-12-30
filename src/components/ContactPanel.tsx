@@ -212,9 +212,16 @@ export function ContactPanel() {
         </Panel>
       </div>
 
-      <footer className="mt-10 flex flex-col gap-3 border-t border-line pt-5 font-mono text-[11px] tracking-tight text-muted sm:flex-row sm:items-center sm:justify-between">
-        <span>© {new Date().getFullYear()} Harsh Pardhi · designed and built as a single-page portfolio.</span>
-        <a className="inline-flex items-center gap-2 transition-colors hover:text-ink" href="#home">
+      <footer className="mt-10 flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-1">
+          <p className="font-signature -rotate-1 text-[2.15rem] leading-none text-azure-deep select-none">
+            Harsh Pardhi
+          </p>
+          <p className="font-mono text-[11px] tracking-tight text-[#45464d]">
+            Updated and maintained by Harsh Pardhi · © {new Date().getFullYear()}
+          </p>
+        </div>
+        <a className="inline-flex items-center gap-2 font-mono text-[11px] tracking-tight text-[#2c2d33] transition-colors hover:text-ink" href="#home">
           <span className="h-1.5 w-1.5 rounded-full bg-azure" />
           Back to top
           <Icon name="arrow" className="h-3.5 w-3.5 -rotate-90" />

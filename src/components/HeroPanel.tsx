@@ -33,11 +33,11 @@ export function HeroPanel() {
               </span>
               <div className="min-w-0 flex-1 space-y-1.5">
                 <p className="font-mono text-[11px] font-medium text-ink">
-                  “Why did SharePoint migration batch #14 pause?”
+                  “Can I safely send this support ticket to an external LLM?”
                 </p>
                 <div className="rounded-lg border border-line bg-white px-3 py-2 text-[12.5px] leading-snug text-[#1f2024]">
-                  <span className="font-semibold text-mint">Grounded reply:</span>{" "}
-                  3 folders had broken ACL inheritance. Runbook step 4.2 queued pre-cutover validation &amp; held execution for approval.
+                  <span className="font-semibold text-mint">GuardWrap check:</span>{" "}
+                  Redacted 1 API key &amp; 1 phone number before the API call, served a cached answer via Redis ($0.00 cost), and logged the masked audit entry.
                 </div>
               </div>
             </div>

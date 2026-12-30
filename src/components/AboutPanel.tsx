@@ -10,10 +10,10 @@ export function AboutPanel() {
         <Panel className="reveal flex flex-col justify-center p-5 md:p-6">
           <div className="space-y-3 text-[14.5px] leading-relaxed text-[#1f2024]">
             <p className="text-[16px] font-semibold leading-snug text-ink">
-              Moving enterprise AI beyond prototypes — grounded on verified runbooks, bounded by deterministic guardrails, and measured by real operational impact.
+              I like building AI tools that people actually rely on at work — grounded in real docs, predictable when edge cases happen, and measured by time saved.
             </p>
             <p>
-              At Hexaware Technologies, I shipped 2 production Microsoft Copilot Studio assistants and automated migration, storage-risk, and reporting pipelines across 5,000+ users and 10TB+ of NetApp storage. Outside delivery, I build open-source LLM guardrails, async RAG APIs, and Terraform-backed AKS observability stacks.
+              At Hexaware Technologies, I built 2 Copilot Studio assistants and automated migration, storage-audit, and reporting workflows across 5,000+ users and 10TB+ of NetApp storage. Outside client work, I ship open-source Python tools around LLM guardrails, async RAG APIs, and Azure AKS observability.
             </p>
           </div>
         </Panel>

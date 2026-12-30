@@ -22,9 +22,14 @@ export function ExperienceTimeline() {
             {/* job header */}
             <div className="flex flex-col gap-3 border-b border-line bg-paper-2/40 px-5 py-4 md:flex-row md:items-center md:justify-between">
               <div className="flex items-center gap-3.5">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-azure font-display text-base font-bold text-white shadow-xs">
-                  H
-                </span>
+                <img
+                  src="/harsh-prev-128.webp"
+                  alt="Harsh Pardhi"
+                  width={44}
+                  height={44}
+                  loading="lazy"
+                  className="h-11 w-11 shrink-0 rounded-full object-cover ring-2 ring-line shadow-xs"
+                />
                 <div>
                   <h3 className="font-display text-lg font-bold tracking-tight text-ink">
                     {job.role}

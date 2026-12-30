@@ -19,7 +19,7 @@ export function BuildingPanel() {
           </span>
           <div>
             <h3 className="font-display text-[15.5px] font-bold tracking-tight text-ink">
-              Generic Applied AI Cover Letter
+              Harsh-Pardhi-Cover-Letter
             </h3>
             <p className="font-mono text-[11px] text-[#45464d]">{profile.coverLetterDownloadName}</p>
           </div>
