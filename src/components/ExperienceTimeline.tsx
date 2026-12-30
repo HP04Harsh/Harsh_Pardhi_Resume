@@ -58,9 +58,11 @@ export function ExperienceTimeline() {
                     <div className="mb-1 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
                       <span className="text-azure">Outcome {String(i + 1).padStart(2, "0")}</span>
                       <span className="h-px w-4 bg-line-strong" />
-                      <span>Experience outcome</span>
+                      <span>{p.title}</span>
                     </div>
-                    <p className="text-[14px] leading-relaxed text-ink-soft md:text-[15px]">{p}</p>
+                    <p className="text-[14px] leading-relaxed text-ink-soft md:text-[15px]">
+                      <strong className="font-semibold text-ink">{p.title}:</strong> {p.detail}
+                    </p>
                   </div>
                 </li>
               ))}

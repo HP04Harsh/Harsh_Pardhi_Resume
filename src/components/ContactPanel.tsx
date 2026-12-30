@@ -16,7 +16,7 @@ type Tile = {
 const tiles: Tile[] = [
   { key: "email", label: "Email", value: profile.email, href: `mailto:${profile.email}`, icon: "mail", copy: true },
   { key: "phone", label: "Phone", value: profile.phone, href: profile.phoneHref, icon: "phone", copy: true },
-  { key: "location", label: "Location", value: profile.location, href: "https://maps.google.com/?q=Gondia%2C+Maharashtra%2C+India", icon: "pin", external: true },
+  { key: "location", label: "Location", value: profile.location, href: "https://maps.google.com/?q=Chennai%2C+India", icon: "pin", external: true },
   { key: "web", label: "Website", value: profile.website, href: profile.websiteHref, icon: "globe", external: true },
   { key: "github", label: "GitHub", value: profile.github, href: profile.githubHref, icon: "github", external: true },
   { key: "linkedin", label: "LinkedIn", value: profile.linkedin, href: profile.linkedinHref, icon: "linkedin", external: true },
@@ -213,8 +213,8 @@ export function ContactPanel() {
       </div>
 
       <a
-        href="/Harsh_Pardhi_Resume.pdf"
-        download="Harsh_Pardhi_Resume.pdf"
+        href={profile.resumeFile}
+        download={profile.resumeDownloadName}
         className="lift mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong bg-surface px-5 py-3 font-mono text-[11px] uppercase tracking-[0.15em] text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white"
       >
         <Icon name="download" className="h-4 w-4" />

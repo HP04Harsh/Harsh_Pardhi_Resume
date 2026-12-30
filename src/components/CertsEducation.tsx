@@ -1,123 +1,61 @@
-import { useEffect, useRef } from "react";
 import { certifications, education } from "../data/portfolio";
 import { SectionHeader, Panel } from "./ui";
 import { Icon } from "./Icon";
 
-const stateLabel: Record<string, string> = {
-  earned: "Earned",
-  "in-progress": "In progress",
-  planned: "Planned",
-};
-
 export function CertsEducation() {
-  const trackRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (window.matchMedia("(pointer: coarse)").matches) return;
-
-    const timer = window.setInterval(() => {
-      const track = trackRef.current;
-      if (!track || track.matches(":hover") || track.contains(document.activeElement)) return;
-      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
-      track.scrollTo({ left: atEnd ? 0 : track.scrollLeft + track.clientWidth * 0.82, behavior: "smooth" });
-    }, 5500);
-    return () => window.clearInterval(timer);
-  }, []);
-
-  const scrollCertifications = (direction: -1 | 1) => {
-    if (!trackRef.current) return;
-    trackRef.current.scrollBy({ left: direction * trackRef.current.clientWidth * 0.82, behavior: "smooth" });
-  };
-
   return (
     <>
       <section id="certs" className="scroll-mt-24 pt-20 md:pt-28">
         <SectionHeader
           index="06"
           kicker="Certifications"
-          title="Learning in motion."
-          description="Microsoft Azure certifications."
+          title="Cloud & AI Certifications."
+          description="Verified Microsoft Azure credentials."
         />
 
-        <div className="mb-4 flex items-center justify-between gap-4">
-          <p className="font-mono text-[10px] uppercase tracking-[0.17em] text-muted">
-            Credentials
-          </p>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={() => scrollCertifications(-1)}
-              aria-label="Scroll certifications left"
-              className="grid h-10 w-10 place-items-center rounded-full border border-line-strong bg-surface text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper"
+        <div className="grid gap-4 md:grid-cols-2">
+          {certifications.map((cert, i) => (
+            <Panel
+              key={cert.code}
+              data-delay={String((i % 2) + 1) as "1" | "2"}
+              className="reveal lift group flex flex-col overflow-hidden p-5 sm:p-6"
             >
-              <Icon name="arrow" className="h-4 w-4 rotate-180" />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollCertifications(1)}
-              aria-label="Scroll certifications right"
-              className="grid h-10 w-10 place-items-center rounded-full border border-line-strong bg-surface text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper"
-            >
-              <Icon name="arrow" className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-
-        <div
-          ref={trackRef}
-          role="region"
-          tabIndex={0}
-          className="cert-track flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-4"
-          aria-label="Certification cards"
-        >
-          {certifications.map((cert, i) => {
-            const earned = cert.state === "earned";
-            return (
-              <Panel
-                key={cert.code}
-                data-delay={String((i % 4) + 1) as "1" | "2" | "3" | "4"}
-                className="reveal lift group flex min-h-56 w-[min(88vw,22rem)] shrink-0 snap-start flex-col overflow-hidden p-5 sm:w-[22rem]"
+              <a
+                href={cert.href}
+                target="_blank"
+                rel="noreferrer"
+                className="flex h-full flex-col"
               >
                 <div className="flex items-start justify-between gap-4">
-                  <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl text-lg font-display font-bold shadow-sm transition-transform duration-300 group-hover:scale-105 ${
-                    earned
-                      ? "bg-gradient-to-br from-sky-200 to-emerald-100 text-azure-deep"
-                      : "bg-gradient-to-br from-amber-100 to-orange-100 text-amber-900"
-                  }`}>
+                  <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-sky-200 to-emerald-100 font-display text-lg font-bold text-azure-deep shadow-sm transition-transform duration-300 group-hover:scale-105">
                     {cert.code.split(/[- ]/)[0]}
                   </span>
-                  <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] ${
-                    earned ? "bg-mint-soft text-mint" : "bg-paper-2 text-ink-soft"
-                  }`}>
-                    <span className={`h-1.5 w-1.5 rounded-full ${earned ? "bg-mint" : "bg-amber"}`} />
-                    {stateLabel[cert.state] ?? cert.state}
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-mint-soft px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-mint">
+                    <span className="h-1.5 w-1.5 rounded-full bg-mint" />
+                    Earned
                   </span>
                 </div>
                 <div className="mt-5">
                   <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">{cert.code}</p>
-                  <h3 className="mt-1 font-display text-base font-semibold leading-snug text-ink">{cert.title}</h3>
+                  <h3 className="mt-1 font-display text-base font-semibold leading-snug text-ink group-hover:text-azure-deep">
+                    {cert.title}
+                  </h3>
                 </div>
-                <p className="mt-auto pt-4 font-mono text-[11px] text-muted">{cert.issuer}</p>
-              </Panel>
-            );
-          })}
+                <div className="mt-auto flex items-center justify-between pt-4 font-mono text-[11px] text-muted">
+                  <span>{cert.issuer}</span>
+                  <Icon name="arrowUpRight" className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </div>
+              </a>
+            </Panel>
+          ))}
         </div>
-        <p className="mt-1 text-xs leading-relaxed text-muted">
-          Planned: AI-103 · Terraform Associate
-        </p>
       </section>
 
       <section id="education" className="scroll-mt-24 pt-20 md:pt-28">
         <SectionHeader
           index="07"
           kicker="Education"
-          title={
-            <>
-              Foundations &amp;
-              <span className="font-serif-i font-normal text-azure-deep"> continued study.</span>
-            </>
-          }
+          title="Academic Background."
         />
 
         <Panel className="reveal overflow-hidden">

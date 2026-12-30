@@ -18,22 +18,22 @@ export function HeroPanel() {
           </h1>
 
           <p className="mt-4 max-w-xl text-balance text-[15px] leading-relaxed text-ink-soft md:text-base">
-            I build AI assistants and agents on Azure and Microsoft 365.
+            {profile.tagline}
           </p>
 
           <div className="mt-5 flex flex-wrap gap-2" aria-label="Core technologies">
-            {["Azure", "Microsoft 365", "Python", "FastAPI", "LangChain", "LangGraph"].map((tag) => (
+            {["Azure (AZ-104)", "Python", "FastAPI", "LangGraph", "Qdrant", "Docker"].map((tag) => (
               <Tag key={tag}>{tag}</Tag>
             ))}
           </div>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <a
-              href="/Harsh_Pardhi_Resume.pdf"
-              download="Harsh_Pardhi_Resume.pdf"
+              href={profile.resumeFile}
+              download={profile.resumeDownloadName}
               className="lift group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper hover:bg-azure-deep"
             >
-              Resume
+              Download Resume
               <Icon
                 name="download"
                 className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
@@ -90,7 +90,7 @@ export function HeroPanel() {
               <span className="text-muted">$</span>{" "}
               <span className="text-azure-deep">tools</span>
               {"\n"}
-              Azure · Microsoft 365 · Python · FastAPI
+              Python · FastAPI · LangGraph · Qdrant · Azure
               {"\n\n"}
               <span className="text-muted">$</span> <span className="text-azure-deep">experience</span>
               {"\n"}

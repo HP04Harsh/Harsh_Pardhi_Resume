@@ -1,28 +1,11 @@
 import { useState } from "react";
-import { projects, profile } from "../data/portfolio";
+import { projects, profile, skillMatchesTool, type ProjectItem } from "../data/portfolio";
 import { SectionHeader, Panel, Tag, CardChrome } from "./ui";
 import { Icon } from "./Icon";
-import { GithubProjects } from "./GithubProjects";
 
-type Category = "All" | "AI / ML" | "Infrastructure" | "Automation";
+type Category = "All" | ProjectItem["category"];
 
-const categories: Category[] = ["All", "AI / ML", "Infrastructure", "Automation"];
-
-function matchesCategory(project: (typeof projects)[number], category: Category) {
-  if (category === "All") return true;
-  const content = [
-    project.name,
-    project.summary,
-    ...project.stack,
-    ...project.points,
-  ].join(" ");
-  const patterns: Record<Exclude<Category, "All">, RegExp> = {
-    "AI / ML": /\b(ai|genai|rag|agent|llm|ollama|qwen)\b/i,
-    Infrastructure: /\b(azure|aks|terraform|kubernetes|infrastructure|disaster recovery)\b/i,
-    Automation: /\b(automation|automate|remediation|workflow|aiops|gitops|ci\/cd)\b/i,
-  };
-  return patterns[category].test(content);
-}
+const categories: Category[] = ["All", "AI & RAG", "Guardrails & FinOps", "Cloud & Infra"];
 
 function ProjectDetails({ points }: { points: string[] }) {
   const [open, setOpen] = useState(false);
@@ -33,7 +16,7 @@ function ProjectDetails({ points }: { points: string[] }) {
       onToggle={(event) => setOpen(event.currentTarget.open)}
     >
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-1 text-sm font-semibold text-ink marker:hidden [&::-webkit-details-marker]:hidden">
-        What I built
+        Architecture highlights
         <Icon
           name="arrow"
           className="h-4 w-4 rotate-90 text-muted transition-transform group-open/details:-rotate-90"
@@ -67,9 +50,9 @@ export function ProjectsPanel({
   const [category, setCategory] = useState<Category>("All");
   const filteredProjects = projects.filter((project) => {
     if (selectedSkill) {
-      return project.stack.some((tool) => tool.toLowerCase() === selectedSkill.toLowerCase());
+      return project.stack.some((tool) => skillMatchesTool(selectedSkill, tool));
     }
-    return matchesCategory(project, category);
+    return category === "All" || project.category === category;
   });
 
   return (
@@ -83,7 +66,7 @@ export function ProjectsPanel({
             <span className="font-serif-i font-normal text-azure-deep"> builds.</span>
           </>
         }
-        description="Explore live AI demos and cloud platform builds. Filter by focus or select a tool in the skills section."
+        description="Four verified, shipped open-source systems on GitHub — covering LLM guardrails, async RAG, multimodal document AI, and Azure AKS observability."
       />
 
       <div className="mb-6 flex flex-wrap items-center gap-2" role="group" aria-label="Filter featured projects">
@@ -140,13 +123,13 @@ export function ProjectsPanel({
                   {p.status}
                 </span>
                 <span className="relative grid h-14 w-14 place-items-center rounded-2xl border border-white/70 bg-white/65 text-azure-deep shadow-sm backdrop-blur transition-transform duration-300 group-hover:scale-105">
-                  <Icon name={p.id === "01" ? "beaker" : "cloud"} className="h-7 w-7" />
+                  <Icon name={p.icon} className="h-7 w-7" />
                 </span>
                 <span className="relative font-display text-4xl font-bold tracking-[-0.06em] text-ink/35">
                   {p.id}
                 </span>
               </div>
-              <CardChrome label={`~/projects/${p.id}_${p.name.split(" ")[0].toLowerCase()}`} />
+              <CardChrome label={`~/projects/${p.id}_${p.name.split(" ")[0].toLowerCase().replace(/[^a-z0-9]/g, "")}`} />
               <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <h3 className="font-display text-lg font-semibold leading-tight tracking-tight text-ink md:text-xl">
                   {p.name}
@@ -162,7 +145,7 @@ export function ProjectsPanel({
                 <ProjectDetails points={p.points} />
 
                 <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-line pt-5">
-                  {"demoHref" in p && p.demoHref ? (
+                  {p.demoHref ? (
                     <a
                       href={p.demoHref}
                       target="_blank"
@@ -173,34 +156,21 @@ export function ProjectsPanel({
                       <Icon name="arrowUpRight" className="h-3.5 w-3.5" />
                     </a>
                   ) : null}
-                  {"repoHref" in p && p.repoHref ? (
-                    <a
-                      href={p.repoHref}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group/link inline-flex min-h-10 items-center gap-2 rounded-lg font-mono text-[11px] uppercase tracking-[0.13em] text-ink transition-colors hover:text-azure"
-                    >
-                      <Icon name="github" className="h-4 w-4" />
-                      Source
-                      <Icon name="arrowUpRight" className="h-3.5 w-3.5 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
-                    </a>
-                  ) : null}
-                  {"modelHref" in p && p.modelHref ? (
-                    <a
-                      href={p.modelHref}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group/link inline-flex min-h-10 items-center gap-2 rounded-lg font-mono text-[11px] uppercase tracking-[0.13em] text-ink transition-colors hover:text-azure"
-                    >
-                      Model
-                      <Icon name="arrowUpRight" className="h-3.5 w-3.5 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
-                    </a>
-                  ) : null}
+                  <a
+                    href={p.repoHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group/link inline-flex min-h-10 items-center gap-2 rounded-lg font-mono text-[11px] uppercase tracking-[0.13em] text-ink transition-colors hover:text-azure"
+                  >
+                    <Icon name="github" className="h-4 w-4" />
+                    GitHub
+                    <Icon name="arrowUpRight" className="h-3.5 w-3.5 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
+                  </a>
                   <a
                     href={`mailto:${profile.email}?subject=${encodeURIComponent(`Let's talk about ${p.name}`)}`}
                     className="ml-auto inline-flex min-h-10 items-center gap-2 rounded-lg bg-paper px-3 font-mono text-[11px] uppercase tracking-[0.12em] text-ink transition-colors hover:bg-azure-soft hover:text-azure-deep"
                   >
-                    Discuss project
+                    Discuss
                     <Icon name="arrowUpRight" className="h-3.5 w-3.5" />
                   </a>
                 </div>
@@ -213,8 +183,6 @@ export function ProjectsPanel({
           No featured projects currently list {selectedSkill}. Choose another tool to explore related work.
         </Panel>
       )}
-
-      <GithubProjects />
     </section>
   );
 }

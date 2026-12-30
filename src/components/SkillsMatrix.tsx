@@ -1,22 +1,22 @@
-import { projects, skillGroups, marqueeTools } from "../data/portfolio";
+import { projects, skillGroups, marqueeTools, skillMatchesTool, type SkillGroup } from "../data/portfolio";
 import { SectionHeader, Panel, Tag } from "./ui";
 import { Icon, type IconName } from "./Icon";
 
-const groupIcon: Record<string, IconName> = {
-  cloud: "cloud",
-  frameworks: "stack",
-  automation: "terminal",
+const groupIcon: Record<SkillGroup["id"], IconName> = {
+  backend: "terminal",
   ai: "beaker",
+  llmops: "gauge",
+  cloud: "cloud",
 };
 
-const groupTone: Record<string, string> = {
-  cloud: "text-sky-800 bg-sky-100",
+const groupTone: Record<SkillGroup["id"], string> = {
+  backend: "text-amber-900 bg-amber-100",
   ai: "text-emerald-700 bg-emerald-100",
-  frameworks: "text-indigo-800 bg-indigo-100",
-  automation: "text-amber-900 bg-amber-100",
+  llmops: "text-indigo-800 bg-indigo-100",
+  cloud: "text-sky-800 bg-sky-100",
 };
 
-const projectTools = new Set(projects.flatMap((project) => project.stack.map((tool) => tool.toLowerCase())));
+const allProjectTools = projects.flatMap((project) => project.stack);
 
 export function SkillsMatrix({
   selectedSkill,
@@ -36,17 +36,17 @@ export function SkillsMatrix({
             <span className="font-serif-i font-normal text-azure-deep"> one toolbelt.</span>
           </>
         }
-        description="Technical skills listed in my resume."
+        description="Core technical stack synced with my master resume."
       />
 
       <p className="mb-5 flex items-center gap-2 text-xs text-muted">
         <Icon name="spark" className="h-4 w-4 text-azure" />
-        Select a highlighted tool to find featured projects that use it.
+        Select a highlighted tool to filter the featured projects that use it.
       </p>
 
       <div className="grid gap-4 md:grid-cols-2">
         {skillGroups.map((group, i) => {
-          const tone = groupTone[group.id] ?? "text-azure-deep bg-azure-soft";
+          const tone = groupTone[group.id];
           return (
             <Panel
               key={group.id}
@@ -87,7 +87,7 @@ export function SkillsMatrix({
 
               <div className="mt-5 flex flex-wrap gap-2">
                 {group.tags.map((tool) => {
-                  const selectable = projectTools.has(tool.toLowerCase());
+                  const selectable = allProjectTools.some((pt) => skillMatchesTool(tool, pt));
                   const active = selectedSkill?.toLowerCase() === tool.toLowerCase();
                   return selectable ? (
                     <button
@@ -97,9 +97,7 @@ export function SkillsMatrix({
                       onClick={() => onSelectSkill(active ? null : tool)}
                       title={`Show featured projects using ${tool}`}
                       className={`rounded-full focus-visible:outline-offset-2 ${
-                        active
-                          ? "rounded-full ring-2 ring-azure ring-offset-2"
-                          : ""
+                        active ? "rounded-full ring-2 ring-azure ring-offset-2" : ""
                       }`}
                     >
                       <Tag>{tool}</Tag>
@@ -119,7 +117,7 @@ export function SkillsMatrix({
               Engineering principle
             </span>
             <p className="mt-3 font-display text-xl font-semibold leading-snug tracking-tight text-ink md:text-2xl">
-              Building AI assistants and workflow automation on Azure and Microsoft 365.
+              Use LLMs for reasoning and synthesis, enforce deterministic guardrails in code, and verify every release with real telemetry and evaluation.
             </p>
           </div>
           <div className="mt-5 flex shrink-0 items-center gap-2 rounded-full border border-line bg-white/70 px-4 py-2 font-mono text-[11px] text-ink-soft md:mt-0">

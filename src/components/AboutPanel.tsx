@@ -10,13 +10,13 @@ export function AboutPanel() {
         <Panel className="reveal p-7 md:p-9">
           <div className="space-y-5 text-[15px] leading-relaxed text-ink-soft md:text-base">
             <p className="text-lg font-medium leading-relaxed text-ink">
-              I build AI assistants and workflow automation on Azure and Microsoft 365.
+              I focus on moving enterprise AI beyond prototypes — grounded on verified runbooks, bounded by deterministic guardrails, and measured by real operational impact.
             </p>
             <p>
-              I build RAG applications and AI agents with Python, FastAPI, LangChain, LangGraph, Qdrant and Azure OpenAI, and deploy them on Azure with Docker, Kubernetes and Terraform.
+              At Hexaware Technologies, I shipped 2 production Microsoft Copilot Studio assistants and automated migration, storage-risk, and reporting pipelines across 5,000+ users and 10TB+ of NetApp storage. Outside client delivery, I build open-source LLM guardrails, async RAG APIs, and Terraform-backed AKS observability stacks.
             </p>
             <p className="border-l-2 border-azure/30 pl-4 text-sm">
-              Targeting Applied AI Engineer roles.
+              Open to Applied AI Engineer &amp; Cloud Backend roles — global remote (US/EU overlap) or hybrid in India.
             </p>
           </div>
         </Panel>
@@ -29,7 +29,7 @@ export function AboutPanel() {
               alt="Portrait of Harsh Pardhi"
               loading="lazy"
               width={128}
-              height={112}
+              height={128}
               className="h-16 w-16 rounded-full border-2 border-white object-cover shadow-md ring-2 ring-emerald-200 transition-transform hover:scale-105"
             />
             <div>
@@ -54,7 +54,7 @@ export function AboutPanel() {
             ))}
           </dl>
           <div className="border-t border-line bg-paper-2/60 px-5 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-            ↳ open to relocate: Bangalore, Hyderabad, Pune, Chennai
+            ↳ Remote (US/EU overlap) · Bengaluru · Hyderabad · Pune · Chennai
           </div>
         </Panel>
       </div>

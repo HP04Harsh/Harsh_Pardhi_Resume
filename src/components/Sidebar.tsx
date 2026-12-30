@@ -12,31 +12,18 @@ function Avatar({ size = "lg" }: { size?: "lg" | "sm" }) {
     <div className={cn("relative shrink-0", dim)}>
       {!loaded && (
         <>
-          <div
-            className={cn(
-              "absolute inset-0 rounded-xl bg-gradient-to-br from-azure to-azure-deep",
-              size === "lg" ? "rounded-2xl" : "rounded-xl",
-            )}
-          />
-          <div
-            className={cn(
-              "absolute inset-0 bg-dotgrid opacity-30",
-              size === "lg" ? "rounded-2xl" : "rounded-xl",
-            )}
-          />
+          <div className="absolute inset-0 rounded-full bg-gradient-to-br from-azure to-azure-deep" />
+          <div className="absolute inset-0 rounded-full bg-dotgrid opacity-30" />
         </>
       )}
       <img
         src="/harsh-128.webp"
         alt="Harsh Pardhi"
         width={128}
-        height={112}
+        height={128}
         onLoad={() => setLoaded(true)}
         onError={() => setLoaded(false)}
-        className={cn(
-          "absolute inset-0 h-full w-full object-cover",
-          size === "lg" ? "rounded-2xl" : "rounded-xl",
-        )}
+        className="absolute inset-0 h-full w-full rounded-full object-cover ring-2 ring-line"
       />
       {size === "lg" && (
         <span className="absolute -bottom-1 -right-1 grid h-6 w-6 place-items-center rounded-full border-2 border-paper bg-mint text-paper">

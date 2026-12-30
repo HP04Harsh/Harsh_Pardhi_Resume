@@ -59,8 +59,8 @@ export function Topbar() {
             <Icon name="mail" className="h-4 w-4" />
           </a>
           <a
-            href="/Harsh_Pardhi_Resume.pdf"
-            download="Harsh_Pardhi_Resume.pdf"
+            href={profile.resumeFile}
+            download={profile.resumeDownloadName}
             aria-label="Resume"
             className="inline-flex h-8 items-center justify-center gap-2 rounded-md bg-ink px-3 text-paper transition-colors hover:bg-azure-deep"
           >

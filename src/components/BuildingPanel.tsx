@@ -1,3 +1,4 @@
+import { profile } from "../data/portfolio";
 import { SectionHeader, Panel } from "./ui";
 import { Icon } from "./Icon";
 
@@ -14,7 +15,7 @@ export function BuildingPanel() {
             <span className="font-serif-i font-normal text-azure-deep">documents.</span>
           </>
         }
-        description="Download my resume and cover letter."
+        description="Download my latest resume and cover letter."
       />
 
       <div className="grid gap-4 md:grid-cols-2">
@@ -23,11 +24,14 @@ export function BuildingPanel() {
             <span className="grid h-11 w-11 place-items-center rounded-2xl bg-azure-soft text-azure-deep">
               <Icon name="download" className="h-5 w-5" />
             </span>
-            <h3 className="font-display text-base font-semibold tracking-tight text-ink">Resume</h3>
+            <div>
+              <h3 className="font-display text-base font-semibold tracking-tight text-ink">Resume</h3>
+              <p className="font-mono text-[11px] text-muted">{profile.resumeDownloadName}</p>
+            </div>
           </div>
           <a
-            href="/Harsh_Pardhi_Resume.pdf"
-            download="Harsh_Pardhi_Resume.pdf"
+            href={profile.resumeFile}
+            download={profile.resumeDownloadName}
             className="mt-auto inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition hover:bg-azure-deep"
           >
             Download resume
@@ -38,11 +42,14 @@ export function BuildingPanel() {
             <span className="grid h-11 w-11 place-items-center rounded-2xl bg-azure-soft text-azure-deep">
               <Icon name="download" className="h-5 w-5" />
             </span>
-            <h3 className="font-display text-base font-semibold tracking-tight text-ink">Cover letter</h3>
+            <div>
+              <h3 className="font-display text-base font-semibold tracking-tight text-ink">Cover letter</h3>
+              <p className="font-mono text-[11px] text-muted">{profile.coverLetterDownloadName}</p>
+            </div>
           </div>
           <a
-            href="/Harsh_Pardhi_Cover_Letter.pdf"
-            download="Harsh_Pardhi_Cover_Letter.pdf"
+            href={profile.coverLetterFile}
+            download={profile.coverLetterDownloadName}
             className="mt-auto inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong bg-surface px-5 py-3 text-sm font-semibold text-ink transition hover:border-ink"
           >
             Download cover letter
