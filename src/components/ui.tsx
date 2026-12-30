@@ -27,32 +27,33 @@ export function SectionHeader({
   description?: string;
 }) {
   return (
-    <div className="reveal mb-8 flex flex-col gap-4 border-b border-line pb-6 md:mb-10 md:flex-row md:items-end md:justify-between">
+    <div className="reveal mb-5 flex flex-col gap-2.5 border-b border-line pb-4 md:mb-6 md:flex-row md:items-end md:justify-between">
       <div>
-        <div className="mb-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
+        <div className="mb-1.5 flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
           {index ? <span className="text-azure">{index}</span> : null}
-          {index ? <span className="h-px w-8 bg-line-strong" /> : null}
+          {index ? <span className="h-px w-6 bg-line-strong" /> : null}
           <span>{kicker}</span>
         </div>
-        <h2 className="font-display text-3xl font-semibold tracking-tight text-ink md:text-[2.6rem] md:leading-[1.05]">
+        <h2 className="font-display text-2xl font-semibold tracking-tight text-ink md:text-[2rem] md:leading-[1.1]">
           {title}
         </h2>
       </div>
       {description && (
-        <p className="max-w-sm text-sm leading-relaxed text-ink-soft md:text-right">{description}</p>
+        <p className="max-w-sm text-[13px] leading-relaxed text-[#2c2d33] md:text-right">{description}</p>
       )}
     </div>
   );
 }
 
-export function Tag({ children, muted = false }: { children: ReactNode; muted?: boolean }) {
+export function Tag({ children, muted = false, className }: { children: ReactNode; muted?: boolean; className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border px-2.5 py-1 font-mono text-[11px] tracking-tight transition-colors duration-300",
+        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] font-medium tracking-tight transition-colors duration-200",
         muted
           ? "border-line bg-paper/50 text-muted"
-          : "border-line bg-paper text-ink-soft hover:border-azure hover:bg-azure-soft hover:text-azure-deep",
+          : "border-line-strong/80 bg-white text-ink hover:border-azure hover:bg-azure-soft hover:text-azure-deep",
+        className,
       )}
     >
       {children}

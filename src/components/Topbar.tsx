@@ -59,13 +59,13 @@ export function Topbar() {
             <Icon name="mail" className="h-4 w-4" />
           </a>
           <a
-            href={profile.resumeFile}
-            download={profile.resumeDownloadName}
-            aria-label="Resume"
-            className="inline-flex h-8 items-center justify-center gap-2 rounded-md bg-ink px-3 text-paper transition-colors hover:bg-azure-deep"
+            href={profile.linkedinHref}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            className="grid h-8 w-8 place-items-center rounded-md border border-line bg-surface text-ink-soft transition-colors hover:border-ink hover:text-ink"
           >
-            <Icon name="download" className="h-4 w-4" />
-            <span className="hidden font-mono text-[10px] uppercase tracking-[0.12em] lg:inline">Resume</span>
+            <Icon name="linkedin" className="h-4 w-4" />
           </a>
         </div>
       </div>

@@ -95,13 +95,13 @@
     text-wrap: balance;
   }
 
-  /* scroll reveal */
+  /* scroll reveal — snappy, minimal travel */
   .reveal {
     opacity: 0;
-    transform: translateY(22px);
+    transform: translateY(12px);
     transition:
-      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
-      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+      opacity 0.42s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.42s cubic-bezier(0.2, 0.7, 0.2, 1);
     will-change: opacity, transform;
   }
   .reveal.in {
@@ -259,40 +259,40 @@
 @supports (content-visibility: auto) {
   #about {
     content-visibility: auto;
-    contain-intrinsic-size: auto 700px;
+    contain-intrinsic-size: auto 320px;
   }
   #experience {
     content-visibility: auto;
-    contain-intrinsic-size: auto 1000px;
+    contain-intrinsic-size: auto 480px;
   }
   #projects {
     content-visibility: auto;
-    contain-intrinsic-size: auto 2600px;
+    contain-intrinsic-size: auto 820px;
   }
   #skills {
     content-visibility: auto;
-    contain-intrinsic-size: auto 1000px;
+    contain-intrinsic-size: auto 520px;
   }
   #certs {
     content-visibility: auto;
-    contain-intrinsic-size: auto 650px;
+    contain-intrinsic-size: auto 260px;
   }
   #education {
     content-visibility: auto;
-    contain-intrinsic-size: auto 450px;
+    contain-intrinsic-size: auto 260px;
   }
   #building {
     content-visibility: auto;
-    contain-intrinsic-size: auto 500px;
+    contain-intrinsic-size: auto 220px;
   }
   #contact {
     content-visibility: auto;
-    contain-intrinsic-size: auto 1300px;
+    contain-intrinsic-size: auto 620px;
   }
 }
 
 @media (min-width: 768px) {
   #projects {
-    contain-intrinsic-size: auto 1500px;
+    contain-intrinsic-size: auto 600px;
   }
 }

@@ -5,7 +5,7 @@ import { Icon } from "./Icon";
 export function CertsEducation() {
   return (
     <>
-      <section id="certs" className="scroll-mt-24 pt-20 md:pt-28">
+      <section id="certs" className="scroll-mt-24 pt-10 md:pt-14">
         <SectionHeader
           index="06"
           kicker="Certifications"
@@ -13,45 +13,53 @@ export function CertsEducation() {
           description="Verified Microsoft Azure credentials."
         />
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-3.5 md:grid-cols-2">
           {certifications.map((cert, i) => (
             <Panel
               key={cert.code}
               data-delay={String((i % 2) + 1) as "1" | "2"}
-              className="reveal lift group flex flex-col overflow-hidden p-5 sm:p-6"
+              className="reveal lift group overflow-hidden"
             >
               <a
                 href={cert.href}
                 target="_blank"
                 rel="noreferrer"
-                className="flex h-full flex-col"
+                className="flex items-center gap-4 p-4 sm:p-5"
               >
-                <div className="flex items-start justify-between gap-4">
-                  <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-sky-200 to-emerald-100 font-display text-lg font-bold text-azure-deep shadow-sm transition-transform duration-300 group-hover:scale-105">
-                    {cert.code.split(/[- ]/)[0]}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-mint-soft px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-mint">
-                    <span className="h-1.5 w-1.5 rounded-full bg-mint" />
-                    Earned
-                  </span>
-                </div>
-                <div className="mt-5">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">{cert.code}</p>
-                  <h3 className="mt-1 font-display text-base font-semibold leading-snug text-ink group-hover:text-azure-deep">
+                <img
+                  src={cert.badge}
+                  alt={cert.badgeAlt}
+                  width={68}
+                  height={68}
+                  loading="lazy"
+                  className="h-[4.25rem] w-[4.25rem] shrink-0 object-contain drop-shadow-xs transition-transform duration-300 group-hover:scale-105"
+                />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-azure">
+                      {cert.code}
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-mint-soft px-2 py-0.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-mint">
+                      <span className="h-1.5 w-1.5 rounded-full bg-mint" />
+                      Earned
+                    </span>
+                  </div>
+                  <h3 className="mt-1 font-display text-[15.5px] font-bold leading-snug text-ink group-hover:text-azure-deep">
                     {cert.title}
                   </h3>
+                  <p className="mt-0.5 font-mono text-[11px] text-[#45464d]">{cert.issuer}</p>
                 </div>
-                <div className="mt-auto flex items-center justify-between pt-4 font-mono text-[11px] text-muted">
-                  <span>{cert.issuer}</span>
-                  <Icon name="arrowUpRight" className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </div>
+                <Icon
+                  name="arrowUpRight"
+                  className="h-4 w-4 shrink-0 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-azure"
+                />
               </a>
             </Panel>
           ))}
         </div>
       </section>
 
-      <section id="education" className="scroll-mt-24 pt-20 md:pt-28">
+      <section id="education" className="scroll-mt-24 pt-10 md:pt-14">
         <SectionHeader
           index="07"
           kicker="Education"
@@ -61,25 +69,34 @@ export function CertsEducation() {
         <Panel className="reveal overflow-hidden">
           <ul className="divide-y divide-line">
             {education.map((e) => (
-              <li key={e.degree} className="flex flex-col gap-3 p-5 transition-colors hover:bg-paper-2/40 sm:p-6 md:flex-row md:items-center md:justify-between md:p-7">
-                <div className="flex items-start gap-4">
-                  <span className="mt-1 grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-paper font-display text-sm font-bold text-azure-deep">
-                    {e.degree.includes("Master") ? "M" : "B"}
+              <li
+                key={e.degree}
+                className="flex flex-col gap-3 px-4 py-4 transition-colors hover:bg-paper-2/35 sm:flex-row sm:items-center sm:justify-between sm:px-5"
+              >
+                <div className="flex items-center gap-3.5">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-line bg-white p-1 shadow-xs">
+                    <img
+                      src={e.logo}
+                      alt={e.logoAlt}
+                      width={44}
+                      height={44}
+                      loading="lazy"
+                      className="h-10 w-10 object-contain"
+                    />
                   </span>
                   <div>
-                    <h3 className="font-display text-base font-semibold tracking-tight text-ink md:text-lg">
+                    <h3 className="font-display text-[15.5px] font-bold tracking-tight text-ink">
                       {e.degree}
                     </h3>
-                    <p className="text-sm text-ink-soft">{e.school}</p>
+                    <p className="text-[13px] font-medium text-[#2c2d33]">{e.school}</p>
                     {e.meta && (
-                      <p className="mt-1 inline-flex items-center gap-1.5 font-mono text-[11px] tracking-tight text-azure-deep">
-                        <Icon name="gauge" className="h-3.5 w-3.5" />
+                      <p className="mt-0.5 font-mono text-[11px] font-semibold text-azure-deep">
                         {e.meta}
                       </p>
                     )}
                   </div>
                 </div>
-                <span className="shrink-0 self-start rounded-full border border-line bg-paper px-3 py-1 font-mono text-[11px] tracking-tight text-ink-soft md:self-auto">
+                <span className="shrink-0 self-start rounded-full border border-line-strong bg-white px-3 py-1 font-mono text-[11px] font-medium tracking-tight text-ink sm:self-auto">
                   {e.year}
                 </span>
               </li>

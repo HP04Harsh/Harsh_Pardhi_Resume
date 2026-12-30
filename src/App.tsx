@@ -36,7 +36,7 @@ export default function App() {
       <div className="mx-auto flex max-w-[1500px] flex-col lg:flex-row">
         <Sidebar active={active} />
 
-        <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 px-4 pb-16 sm:px-6 lg:px-10">
+        <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 px-4 pb-10 sm:px-6 lg:px-10">
           <HeroPanel />
           <StatsRow />
           <AboutPanel />

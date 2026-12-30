@@ -51,7 +51,7 @@ export function ContactPanel() {
   };
 
   return (
-    <section id="contact" className="scroll-mt-24 pt-20 md:pt-28">
+    <section id="contact" className="scroll-mt-24 pt-10 md:pt-14">
       <SectionHeader
         index="09"
         kicker="Contact"
@@ -212,16 +212,7 @@ export function ContactPanel() {
         </Panel>
       </div>
 
-      <a
-        href={profile.resumeFile}
-        download={profile.resumeDownloadName}
-        className="lift mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong bg-surface px-5 py-3 font-mono text-[11px] uppercase tracking-[0.15em] text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white"
-      >
-        <Icon name="download" className="h-4 w-4" />
-        Download resume
-      </a>
-
-      <footer className="mt-14 flex flex-col gap-3 border-t border-line pt-6 font-mono text-[11px] tracking-tight text-muted sm:flex-row sm:items-center sm:justify-between">
+      <footer className="mt-10 flex flex-col gap-3 border-t border-line pt-5 font-mono text-[11px] tracking-tight text-muted sm:flex-row sm:items-center sm:justify-between">
         <span>© {new Date().getFullYear()} Harsh Pardhi · designed and built as a single-page portfolio.</span>
         <a className="inline-flex items-center gap-2 transition-colors hover:text-ink" href="#home">
           <span className="h-1.5 w-1.5 rounded-full bg-azure" />

@@ -60,11 +60,11 @@ export const stats = [
 
 export const quickFacts = [
   { k: "Location", v: "Chennai, India" },
-  { k: "Role", v: "Software Engineer · Hexaware Technologies Ltd." },
+  { k: "Role", v: "Software Engineer · Hexaware" },
   { k: "Experience", v: "2+ years" },
   { k: "Focus", v: "Applied AI · RAG · Guardrails · Azure" },
-  { k: "Certifications", v: "AZ-104 · AZ-900" },
-  { k: "Open to", v: "Global Remote · Bengaluru · Hyderabad · Pune · Chennai" },
+  { k: "Certs", v: "AZ-104 · AZ-900" },
+  { k: "Open to", v: "Remote (US/EU) · BLR · HYD · PNQ · MAA" },
 ];
 
 export interface SkillGroup {
@@ -78,9 +78,9 @@ export const skillGroups: SkillGroup[] = [
   {
     id: "backend",
     title: "Languages & Backend",
-    blurb: "Production APIs, async workers, data stores, and automation scripting.",
+    blurb: "APIs, async workers, stores & scripting.",
     tags: [
-      "Python (Asyncio, Pydantic)",
+      "Python",
       "FastAPI",
       "REST APIs",
       "SQL",
@@ -93,39 +93,32 @@ export const skillGroups: SkillGroup[] = [
   {
     id: "ai",
     title: "AI, Agents & RAG",
-    blurb: "Grounded retrieval, agent orchestration, tool protocols, and safety gates.",
+    blurb: "Retrieval, agent graphs, MCP & guardrails.",
     tags: [
       "Azure OpenAI",
       "OpenAI",
-      "Groq",
       "LangGraph",
       "LangChain",
-      "Model Context Protocol (MCP)",
+      "MCP",
       "Hybrid Search",
       "Reranking",
       "Qdrant",
-      "Guardrails (LlamaFirewall)",
+      "LlamaFirewall",
+      "NeMo Guardrails",
     ],
   },
   {
     id: "llmops",
     title: "Evaluation & LLMOps",
-    blurb: "Automated quality checks, tracing, telemetry, and test suites.",
-    tags: [
-      "RAGAS",
-      "DeepEval",
-      "Promptfoo",
-      "LangSmith",
-      "OpenTelemetry",
-      "Pytest",
-    ],
+    blurb: "Automated eval gates, tracing & tests.",
+    tags: ["RAGAS", "DeepEval", "Promptfoo", "LangSmith", "Pytest"],
   },
   {
     id: "cloud",
     title: "Cloud & DevOps",
-    blurb: "Azure infrastructure as code, containers, Kubernetes, and CI/CD.",
+    blurb: "Azure IaC, containers, AKS & CI/CD.",
     tags: [
-      "Microsoft Azure (AZ-104 Certified)",
+      "Microsoft Azure",
       "Docker",
       "Kubernetes (AKS)",
       "Terraform",
@@ -141,7 +134,7 @@ export interface ExperienceItem {
   period: string;
   location: string;
   status: string;
-  points: { title: string; detail: string }[];
+  points: { title: string; metric: string; detail: string }[];
 }
 
 export const experience: ExperienceItem[] = [
@@ -154,21 +147,25 @@ export const experience: ExperienceItem[] = [
     points: [
       {
         title: "Production AI Assistants",
+        metric: "60–70% faster",
         detail:
           "Architected and deployed 2 grounded enterprise AI assistants (Microsoft Copilot Studio) over approved runbooks with intent routing and fallback guardrails, reducing troubleshooting resolution time by 60–70% and weekly reporting effort by 30–40%.",
       },
       {
         title: "Storage Analytics & Risk Assessment",
+        metric: "10TB+ audited",
         detail:
           "Built automated PowerShell and REST API pipelines alongside Data Dynamics StorageX across 10TB+ on 2 NetApp ONTAP clusters, uncovering orphaned data and ACL security risks across 9 analytical reports.",
       },
       {
         title: "Cloud Migration Automation",
+        metric: "5,000+ users",
         detail:
           "Automated pre-migration and post-migration validation workflows using PowerShell, SharePoint APIs, and ShareGate for 5,000+ users, ensuring zero-data-loss cutovers.",
       },
       {
         title: "Enterprise Workflow Platform",
+        metric: "40+ projects",
         detail:
           "Engineered 15–20+ event-driven automation pipelines (Power Automate, Power Apps, Power BI) with automated milestone alerts and 3 live dashboards tracking 40+ transformation projects.",
       },
@@ -193,48 +190,48 @@ export const projects: ProjectItem[] = [
   {
     id: "01",
     name: "GuardWrap (@shield)",
-    status: "Flagship · Open-Source LLM Guardrails",
+    status: "Flagship · Guardrails",
     icon: "shield",
     category: "Guardrails & FinOps",
-    stack: ["Python", "Redis", "Qdrant", "Docker", "Guardrails"],
+    stack: ["Python", "Redis", "Qdrant", "Docker", "LlamaFirewall"],
     summary:
-      "Lightweight 1-line @shield Python decorator adding pre-LLM secret redaction, semantic caching, automatic provider fallbacks, and hard dollar-budget kill switches with a live telemetry dashboard.",
+      "1-line @shield Python decorator adding pre-LLM secret redaction, semantic caching, automatic provider fallbacks, and hard USD budget kill switches with a live telemetry dashboard.",
     points: [
-      "Redacts credit cards, API keys, passwords, emails, and phone numbers before prompts leave your app so zero raw secrets reach external LLM APIs.",
-      "Pluggable semantic cache (Redis, Qdrant, or local) returns matched answers instantly, paired with automatic fallback routing and hard budget_usd kill switches (BudgetExceededException).",
-      "MIT-licensed with zero core dependencies, built-in token pricing across OpenAI, Groq, Anthropic, and Gemini, Docker Compose setup, and a real-time audit-log dashboard.",
+      "Masks API keys, cards, emails, and passwords in-process before prompts leave your app.",
+      "Pluggable semantic cache (Redis / Qdrant / local) + fallback routing + BudgetExceededException kill switch.",
+      "MIT-licensed, zero core dependencies, built-in OpenAI/Groq/Anthropic/Gemini pricing & audit-log UI.",
     ],
     repoHref: "https://github.com/HP04Harsh/guardwrap-shield",
   },
   {
     id: "02",
     name: "Async Document RAG API",
-    status: "Open-Source · Non-Blocking RAG",
+    status: "Open-Source · RAG",
     icon: "stack",
     category: "AI & RAG",
     stack: ["Python", "FastAPI", "Qdrant", "Redis", "Groq", "LangChain", "Docker"],
     summary:
-      "Asynchronous PDF question-answering API and CLI powered by FastAPI, Redis Queue (RQ) background workers, Qdrant vector storage, and Groq-hosted LLMs.",
+      "Non-blocking PDF question-answering API and CLI powered by FastAPI, Redis Queue (RQ) background workers, Qdrant vector storage, and Groq LLMs.",
     points: [
-      "Splits PDFs into overlapping 1,000-character chunks (500 overlap), generates dense embeddings with sentence-transformers/all-MiniLM-L6-v2, and indexes vectors in Qdrant.",
-      "Decouples LLM inference from HTTP requests via /chat and /job-status endpoints backed by Redis Queue workers for non-blocking background query processing.",
-      "Ships with Docker Compose for local Qdrant orchestration and an interactive CLI loop for grounded document question answering.",
+      "Splits PDFs into 1,000-char overlapping chunks (500 overlap) with all-MiniLM-L6-v2 embeddings in Qdrant.",
+      "Decouples inference via /chat and /job-status endpoints backed by Redis Queue workers.",
+      "Docker Compose setup for Qdrant plus an interactive CLI loop for local grounded QA.",
     ],
     repoHref: "https://github.com/HP04Harsh/qdrant-groq-rag-api",
   },
   {
     id: "03",
     name: "Smart Search & Multimodal Analyzer",
-    status: "Live Demo · Documents & Vision",
+    status: "Live Demo · Vision",
     icon: "spark",
     category: "AI & RAG",
     stack: ["Python", "JavaScript", "Vite", "Groq"],
     summary:
-      "Private, browser-first Groq multimodal workspace for PDF/DOCX analysis, image understanding, and live webcam capture with zero-trust client-side BYOK credential handling.",
+      "Private Groq multimodal workspace for PDF/DOCX analysis, image understanding, and live webcam capture with zero-trust client-side BYOK key handling.",
     points: [
-      "Extracts selectable text from PDF and DOCX files directly in the browser, resizes uploaded PNG/JPEG images client-side, and supports live webcam frame capture for Groq multimodal Q&A.",
-      "Uses bring-your-own-key (BYOK) validation in the browser with no shared API key stored server-side on Vercel.",
-      "Persists recent conversations in local browser storage with formatted Markdown and code-block rendering.",
+      "Browser-side PDF/DOCX extraction, client image resizing, and live webcam capture for multimodal QA.",
+      "Bring-your-own-key (BYOK) validation with no shared API key stored server-side on Vercel.",
+      "Local browser session persistence with formatted Markdown and code-block rendering.",
     ],
     repoHref: "https://github.com/HP04Harsh/Smart-Search-Analyzer",
     demoHref: "https://smart-search-analyzer.vercel.app",
@@ -242,16 +239,16 @@ export const projects: ProjectItem[] = [
   {
     id: "04",
     name: "AKS Security & Observability Platform",
-    status: "Azure · Terraform & OpenTelemetry",
+    status: "Azure · IaC & OTel",
     icon: "cloud",
     category: "Cloud & Infra",
     stack: ["Microsoft Azure", "Terraform", "Kubernetes (AKS)", "OpenTelemetry", "Grafana"],
     summary:
-      "Automated Azure Kubernetes Service (AKS) infrastructure provisioned via Terraform, policy-guarded with Kyverno, and wired into an Istio and OpenTelemetry observability stack.",
+      "Automated Azure Kubernetes Service (AKS) infrastructure via Terraform, policy-guarded with Kyverno, and wired into an Istio + OpenTelemetry observability stack.",
     points: [
-      "Provisions Azure resource groups, networking (VNet, subnet, public IP), and AKS infrastructure declaratively using Terraform.",
-      "Applies Kyverno cluster policies including disallow-root-user audit checks alongside mutation and generation policy manifests.",
-      "Integrates Istio service mesh telemetry with OpenTelemetry Collector, Jaeger distributed tracing, Prometheus metrics, and Grafana dashboards.",
+      "Declarative Terraform provisioning for Azure VNet, subnet, public IP, and AKS resources.",
+      "Kyverno policies (disallow-root-user audit, mutate, generate manifests) enforcing cluster hygiene.",
+      "Istio telemetry piped to OpenTelemetry Collector, Jaeger traces, Prometheus, and Grafana.",
     ],
     repoHref: "https://github.com/HP04Harsh/k8s-sec-observability",
   },
@@ -260,16 +257,18 @@ export const projects: ProjectItem[] = [
 export const certifications = [
   {
     code: "AZ-104",
-    title: "Microsoft Certified: Azure Administrator Associate",
-    issuer: "Microsoft · Earned Nov 2026",
-    state: "earned" as const,
+    title: "Azure Administrator Associate",
+    issuer: "Microsoft Certified · Earned Nov 2026",
+    badge: "/badges/az-104.svg",
+    badgeAlt: "Microsoft Certified: Azure Administrator Associate official badge",
     href: "https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/",
   },
   {
     code: "AZ-900",
-    title: "Microsoft Certified: Azure Fundamentals",
-    issuer: "Microsoft · Earned Mar 2025",
-    state: "earned" as const,
+    title: "Azure Fundamentals",
+    issuer: "Microsoft Certified · Earned Mar 2025",
+    badge: "/badges/az-900.svg",
+    badgeAlt: "Microsoft Certified: Azure Fundamentals official badge",
     href: "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/",
   },
 ];
@@ -279,20 +278,22 @@ export const education = [
     degree: "Master of Computer Applications (MCA)",
     school: "Mangalayatan University (Online)",
     year: "2026–2028",
+    logo: "/logos/mu-emblem.svg",
+    logoAlt: "Mangalayatan University official emblem",
     meta: null as string | null,
   },
   {
     degree: "Bachelor of Computer Applications (BCA)",
-    school: "Dr. Babasaheb Ambedkar Marathwada University",
+    school: "Dr. Babasaheb Ambedkar Marathwada University (BAMU)",
     year: "2020–2023",
+    logo: "/logos/bamu-emblem.png",
+    logoAlt: "Dr. Babasaheb Ambedkar Marathwada University official crest",
     meta: "CGPA 8.90/10",
   },
 ];
 
-export const marqueeTools = skillGroups.flatMap((group) => group.tags);
-
 export function skillMatchesTool(skill: string, projectTool: string): boolean {
-  const normalizedSkill = skill.toLowerCase();
+  const normalizedSkill = skill.toLowerCase().trim();
   const baseSkill = normalizedSkill.split("(")[0].trim();
   const normalizedTool = projectTool.toLowerCase().trim();
   return normalizedSkill === normalizedTool || baseSkill === normalizedTool;

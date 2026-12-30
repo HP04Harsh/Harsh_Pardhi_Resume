@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { projects, profile, skillMatchesTool, type ProjectItem } from "../data/portfolio";
-import { SectionHeader, Panel, Tag, CardChrome } from "./ui";
+import { projects, skillMatchesTool, type ProjectItem } from "../data/portfolio";
+import { SectionHeader, Panel, Tag } from "./ui";
 import { Icon } from "./Icon";
+import { ToolIcon } from "./ToolIcon";
 
 type Category = "All" | ProjectItem["category"];
 
@@ -12,24 +13,24 @@ function ProjectDetails({ points }: { points: string[] }) {
 
   return (
     <details
-      className="group/details mt-5 border-t border-line pt-4"
+      className="group/details mt-3 border-t border-line pt-2.5"
       onToggle={(event) => setOpen(event.currentTarget.open)}
     >
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-1 text-sm font-semibold text-ink marker:hidden [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-2 py-0.5 text-[12.5px] font-semibold text-ink marker:hidden hover:text-azure-deep [&::-webkit-details-marker]:hidden">
         Architecture highlights
         <Icon
           name="arrow"
-          className="h-4 w-4 rotate-90 text-muted transition-transform group-open/details:-rotate-90"
+          className="h-3.5 w-3.5 rotate-90 text-muted transition-transform group-open/details:-rotate-90"
         />
       </summary>
       {open && (
-        <ul className="mt-3 space-y-3">
+        <ul className="mt-2 space-y-1.5">
           {points.map((point, index) => (
-            <li key={index} className="flex gap-3 text-[13px] leading-relaxed text-ink-soft">
+            <li key={index} className="flex gap-2 text-[12.5px] leading-snug text-[#1f2024]">
               <Icon
                 name="check"
-                className="mt-0.5 h-4 w-4 shrink-0 text-mint"
-                strokeWidth={2}
+                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-mint"
+                strokeWidth={2.2}
               />
               <span>{point}</span>
             </li>
@@ -56,7 +57,7 @@ export function ProjectsPanel({
   });
 
   return (
-    <section id="projects" className="scroll-mt-24 pt-20 md:pt-28">
+    <section id="projects" className="scroll-mt-24 pt-10 md:pt-14">
       <SectionHeader
         index="04"
         kicker="Projects"
@@ -66,10 +67,10 @@ export function ProjectsPanel({
             <span className="font-serif-i font-normal text-azure-deep"> builds.</span>
           </>
         }
-        description="Four verified, shipped open-source systems on GitHub — covering LLM guardrails, async RAG, multimodal document AI, and Azure AKS observability."
+        description="Four verified, shipped open-source repositories on GitHub — zero filler."
       />
 
-      <div className="mb-6 flex flex-wrap items-center gap-2" role="group" aria-label="Filter featured projects">
+      <div className="mb-4 flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter featured projects">
         <span className="mr-1 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
           Focus
         </span>
@@ -84,10 +85,10 @@ export function ProjectsPanel({
                 setCategory(item);
                 if (selectedSkill) onClearSkill();
               }}
-              className={`rounded-full border px-3.5 py-2 text-xs font-medium transition-all ${
+              className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-all ${
                 selected
-                  ? "border-ink bg-ink text-paper shadow-sm"
-                  : "border-line-strong bg-surface text-ink-soft hover:border-azure hover:text-azure-deep"
+                  ? "border-ink bg-ink text-paper shadow-xs"
+                  : "border-line-strong bg-white text-[#2c2d33] hover:border-azure hover:text-azure-deep"
               }`}
             >
               {item}
@@ -95,8 +96,9 @@ export function ProjectsPanel({
           );
         })}
         {selectedSkill && (
-          <span className="ml-1 inline-flex items-center gap-2 rounded-full bg-azure-soft px-3 py-2 text-xs text-azure-deep">
-            Tool: {selectedSkill}
+          <span className="ml-1 inline-flex items-center gap-1.5 rounded-full bg-azure-soft px-3 py-1.5 text-xs font-medium text-azure-deep">
+            <ToolIcon name={selectedSkill} className="h-3.5 w-3.5 shrink-0" />
+            {selectedSkill}
             <button
               type="button"
               onClick={onClearSkill}
@@ -110,68 +112,65 @@ export function ProjectsPanel({
       </div>
 
       {filteredProjects.length ? (
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid gap-4 lg:grid-cols-2">
           {filteredProjects.map((p, i) => (
             <Panel
               key={p.id}
               data-delay={String((i % 2) + 1) as "1" | "2"}
               className="reveal lift group flex flex-col overflow-hidden"
             >
-              <div className="card-visual relative flex h-36 items-end justify-between overflow-hidden px-5 py-4 sm:h-40">
-                <div className="absolute inset-0 bg-dotgrid opacity-30" />
-                <span className="relative rounded-full border border-white/70 bg-white/70 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-soft backdrop-blur">
-                  {p.status}
-                </span>
-                <span className="relative grid h-14 w-14 place-items-center rounded-2xl border border-white/70 bg-white/65 text-azure-deep shadow-sm backdrop-blur transition-transform duration-300 group-hover:scale-105">
-                  <Icon name={p.icon} className="h-7 w-7" />
-                </span>
-                <span className="relative font-display text-4xl font-bold tracking-[-0.06em] text-ink/35">
+              {/* compact header strip instead of oversized banner */}
+              <div className="flex items-center justify-between border-b border-line bg-paper-2/55 px-4 py-2.5">
+                <div className="flex items-center gap-2.5">
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-azure-soft text-azure-deep">
+                    <Icon name={p.icon} className="h-4 w-4" />
+                  </span>
+                  <span className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#2c2d33]">
+                    {p.status}
+                  </span>
+                </div>
+                <span className="font-display text-sm font-bold tracking-tight text-muted">
                   {p.id}
                 </span>
               </div>
-              <CardChrome label={`~/projects/${p.id}_${p.name.split(" ")[0].toLowerCase().replace(/[^a-z0-9]/g, "")}`} />
-              <div className="flex flex-1 flex-col p-5 sm:p-6">
-                <h3 className="font-display text-lg font-semibold leading-tight tracking-tight text-ink md:text-xl">
+
+              <div className="flex flex-1 flex-col p-4 sm:p-5">
+                <h3 className="font-display text-[17px] font-bold leading-snug tracking-tight text-ink">
                   {p.name}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{p.summary}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">Tools:</span>
+                <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#1f2024]">{p.summary}</p>
+                <div className="mt-3 flex flex-wrap gap-1.5">
                   {p.stack.map((tool) => (
-                    <Tag key={tool}>{tool}</Tag>
+                    <Tag key={tool}>
+                      <ToolIcon name={tool} className="h-3.5 w-3.5 shrink-0" />
+                      {tool}
+                    </Tag>
                   ))}
                 </div>
 
                 <ProjectDetails points={p.points} />
 
-                <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-line pt-5">
+                <div className="mt-auto flex flex-wrap items-center gap-3 pt-3">
                   {p.demoHref ? (
                     <a
                       href={p.demoHref}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-ink px-3 font-mono text-[11px] uppercase tracking-[0.13em] text-white transition-colors hover:bg-azure-deep"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-ink px-3 font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-white transition-colors hover:bg-azure-deep"
                     >
                       Live demo
-                      <Icon name="arrowUpRight" className="h-3.5 w-3.5" />
+                      <Icon name="arrowUpRight" className="h-3 w-3" />
                     </a>
                   ) : null}
                   <a
                     href={p.repoHref}
                     target="_blank"
                     rel="noreferrer"
-                    className="group/link inline-flex min-h-10 items-center gap-2 rounded-lg font-mono text-[11px] uppercase tracking-[0.13em] text-ink transition-colors hover:text-azure"
+                    className="group/link inline-flex h-8 items-center gap-1.5 rounded-lg border border-line-strong bg-white px-3 font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:border-azure hover:text-azure-deep"
                   >
-                    <Icon name="github" className="h-4 w-4" />
+                    <Icon name="github" className="h-3.5 w-3.5" />
                     GitHub
-                    <Icon name="arrowUpRight" className="h-3.5 w-3.5 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
-                  </a>
-                  <a
-                    href={`mailto:${profile.email}?subject=${encodeURIComponent(`Let's talk about ${p.name}`)}`}
-                    className="ml-auto inline-flex min-h-10 items-center gap-2 rounded-lg bg-paper px-3 font-mono text-[11px] uppercase tracking-[0.12em] text-ink transition-colors hover:bg-azure-soft hover:text-azure-deep"
-                  >
-                    Discuss
-                    <Icon name="arrowUpRight" className="h-3.5 w-3.5" />
+                    <Icon name="arrowUpRight" className="h-3 w-3 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
                   </a>
                 </div>
               </div>
@@ -179,7 +178,7 @@ export function ProjectsPanel({
           ))}
         </div>
       ) : (
-        <Panel className="p-6 text-sm text-ink-soft" role="status">
+        <Panel className="p-5 text-sm text-[#1f2024]" role="status">
           No featured projects currently list {selectedSkill}. Choose another tool to explore related work.
         </Panel>
       )}
