@@ -138,6 +138,9 @@ export function ProjectsPanel({
                 <h3 className="font-display text-[17px] font-bold leading-snug tracking-tight text-ink">
                   {p.name}
                 </h3>
+                <p className="mt-1 font-mono text-[10.5px] font-semibold tracking-tight text-azure-deep">
+                  {p.proof}
+                </p>
                 <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#1f2024]">{p.summary}</p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {p.stack.map((tool) => (

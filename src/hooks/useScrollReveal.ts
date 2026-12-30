@@ -17,7 +17,7 @@ export function useScrollReveal() {
               }
             });
           },
-          { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+          { threshold: 0.01, rootMargin: "120px 0px 80px 0px" },
         )
       : null;
 

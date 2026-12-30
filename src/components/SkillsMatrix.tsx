@@ -40,6 +40,17 @@ export function SkillsMatrix({
         description="Exact resume stack with official tool icons. Click any matching tool to filter projects."
       />
 
+      <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10.5px] text-[#45464d]">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-1.5 w-1.5 rounded-full bg-mint" />
+          Verified in shipped GitHub repos (click to filter)
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-1.5 w-1.5 rounded-full bg-line-strong" />
+          Resume stack / ongoing practice
+        </span>
+      </div>
+
       <div className="grid gap-3.5 md:grid-cols-2">
         {skillGroups.map((group, i) => {
           const tone = groupTone[group.id];
@@ -71,9 +82,12 @@ export function SkillsMatrix({
                   const selectable = allProjectTools.some((pt) => skillMatchesTool(tool, pt));
                   const active = selectedSkill?.toLowerCase() === tool.toLowerCase();
                   const pill = (
-                    <Tag className={active ? "border-azure bg-azure-soft text-azure-deep" : undefined}>
+                    <Tag className={active ? "border-azure bg-azure-soft text-azure-deep" : selectable ? "border-mint/35" : "opacity-85"}>
                       <ToolIcon name={tool} className="h-3.5 w-3.5 shrink-0" />
                       {tool}
+                      {selectable ? (
+                        <span className="ml-0.5 h-1.5 w-1.5 rounded-full bg-mint" aria-hidden="true" />
+                      ) : null}
                     </Tag>
                   );
                   return selectable ? (

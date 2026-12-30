@@ -114,9 +114,9 @@ export function HeroPanel() {
               {"\n"}
               Python · FastAPI · LangGraph · Qdrant · Azure
               {"\n\n"}
-              <span className="text-muted">$</span> <span className="font-semibold text-azure-deep">availability</span>
+              <span className="text-muted">$</span> <span className="font-semibold text-azure-deep">timezone</span>
               {"\n"}
-              <span className="text-mint">●</span> Remote (US/EU Overlap) · India Hybrid
+              <span className="text-mint">●</span> IST (UTC+5:30) · US EST &amp; EU overlap
               <span className="caret ml-0.5 inline-block h-3 w-1.5 translate-y-0.5 bg-ink" />
             </pre>
           </Panel>

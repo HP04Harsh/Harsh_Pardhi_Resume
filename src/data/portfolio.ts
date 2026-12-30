@@ -180,6 +180,7 @@ export interface ProjectItem {
   icon: "shield" | "stack" | "spark" | "cloud";
   category: "AI & RAG" | "Guardrails & FinOps" | "Cloud & Infra";
   stack: string[];
+  proof: string;
   summary: string;
   points: string[];
   repoHref: string;
@@ -193,7 +194,8 @@ export const projects: ProjectItem[] = [
     status: "Flagship · Guardrails",
     icon: "shield",
     category: "Guardrails & FinOps",
-    stack: ["Python", "Redis", "Qdrant", "Docker", "LlamaFirewall"],
+    stack: ["Python", "Redis", "Qdrant", "Docker"],
+    proof: "MIT · Zero core deps · Pre-LLM redaction + budget kill switch",
     summary:
       "1-line @shield Python decorator adding pre-LLM secret redaction, semantic caching, automatic provider fallbacks, and hard USD budget kill switches with a live telemetry dashboard.",
     points: [
@@ -210,6 +212,7 @@ export const projects: ProjectItem[] = [
     icon: "stack",
     category: "AI & RAG",
     stack: ["Python", "FastAPI", "Qdrant", "Redis", "Groq", "LangChain", "Docker"],
+    proof: "FastAPI /chat + /job-status · RQ workers · all-MiniLM-L6-v2",
     summary:
       "Non-blocking PDF question-answering API and CLI powered by FastAPI, Redis Queue (RQ) background workers, Qdrant vector storage, and Groq LLMs.",
     points: [
@@ -226,6 +229,7 @@ export const projects: ProjectItem[] = [
     icon: "spark",
     category: "AI & RAG",
     stack: ["Python", "JavaScript", "Vite", "Groq"],
+    proof: "Live on Vercel · PDF/DOCX/webcam · Client-side BYOK",
     summary:
       "Private Groq multimodal workspace for PDF/DOCX analysis, image understanding, and live webcam capture with zero-trust client-side BYOK key handling.",
     points: [
@@ -243,6 +247,7 @@ export const projects: ProjectItem[] = [
     icon: "cloud",
     category: "Cloud & Infra",
     stack: ["Microsoft Azure", "Terraform", "Kubernetes (AKS)", "OpenTelemetry", "Grafana"],
+    proof: "Terraform + Kyverno + Istio + OTel/Jaeger/Grafana",
     summary:
       "Automated Azure Kubernetes Service (AKS) infrastructure via Terraform, policy-guarded with Kyverno, and wired into an Istio + OpenTelemetry observability stack.",
     points: [
